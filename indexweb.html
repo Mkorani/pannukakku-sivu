@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>🥞 Pancake Paradise</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Open+Sans&display=swap" rel="stylesheet">
+  <style>
+    
+    hero {
+  background-image: url('https://images.unsplash.com/photo-1587730031251-9f0237ef0d8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+  background-size: cover;
+  background-position: center;
+  height: 350px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  margin-bottom: 30px;
+}
+
+.hero-text {
+  background: rgba(255, 255, 255, 0.8);
+  padding: 20px 40px;
+  border-radius: 10px;
+  text-align: center;
+  color: #3e2c1c;
+}
+
+.hero-text h1 {
+  font-family: 'Pacifico', cursive;
+  font-size: 2.5em;
+  margin-bottom: 10px;
+}
+
+.hero-text p {
+  font-size: 1.2em;
+  font-weight: 500;
+}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background: url('https://images.unsplash.com/photo-1604908813062-482c4a4e2b0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80') no-repeat center center fixed;
+      background-size: cover;
+      padding: 40px 20px;
+      color: #333;
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 3em;
+      text-align: center;
+      color: #fff3dc;
+      text-shadow: 2px 2px #d2691e;
+      margin-bottom: 30px;
+    }
+
+    .pancake-container, .cart {
+      max-width: 700px;
+      margin: 20px auto;
+      padding: 25px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+
+    .item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .item span:first-child {
+      font-weight: bold;
+      font-size: 1.1em;
+    }
+
+    .btn {
+      background: #ff9933;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 5px;
+      cursor: pointer;
+      color: white;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background: #cc7a00;
+    }
+
+    .cart h2 {
+      margin-bottom: 15px;
+      color: #d2691e;
+    }
+
+    .cart-items {
+      margin-bottom: 15px;
+    }
+
+    .cart-items div {
+      margin-bottom: 8px;
+    }
+
+    h3 {
+      font-size: 1.3em;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🥞 Pancake Paradise</h1>
+
+  <div class="pancake-container">
+    <div class="item">
+      <span>Classic Pancake</span>
+      <span>$5 <button class="btn" onclick="addToCart('Classic Pancake', 5)">Add</button></span>
+    </div>
+    <div class="item">
+      <span>Blueberry Pancake</span>
+      <span>$6 <button class="btn" onclick="addToCart('Blueberry Pancake', 6)">Add</button></span>
+    </div>
+    <div class="item">
+      <span>Chocolate Pancake</span>
+      <span>$7 <button class="btn" onclick="addToCart('Chocolate Pancake', 7)">Add</button></span>
+    </div>
+  </div>
+
+  <div class="cart">
+    <h2>Your Cart</h2>
+    <div class="cart-items" id="cart-items"></div>
+    <h3>Total: $<span id="total">0.00</span></h3>
+  </div>
+  <div class="hero">
+    <div class="hero-text">
+      <h1>Welcome to Pancake Paradise 🥞</h1>
+      <p>Stacked with flavor, served with love.</p>
+    </div>
+  </div>
+  
+
+  <script>
+    let cart = [];
+    let total = 0;
+
+    function addToCart(name, price) {
+      cart.push({ name, price });
+      total += price;
+      updateCart();
+    }
+
+    function updateCart() {
+      const cartItems = document.getElementById('cart-items');
+      const totalElement = document.getElementById('total');
+      cartItems.innerHTML = '';
+      cart.forEach(item => {
+        const div = document.createElement('div');
+        div.textContent = `${item.name} - $${item.price}`;
+        cartItems.appendChild(div);
+      });
+      totalElement.textContent = total.toFixed(2);
+    }
+  </script>
+
+</body>
+</html>
